@@ -144,10 +144,10 @@ def test_pipeline_config_derives_all_output_paths(tmp_path):
 
     cfg = Config(input_root=None, output_root=tmp_path)
 
-    assert cfg.db_path == tmp_path / "excipients.db"
-    assert cfg.index_gz_path == tmp_path / "product_index.db.gz"
+    assert cfg.db_path == tmp_path / "data" / "excipients.db"
+    assert cfg.index_gz_path == tmp_path / "data" / "product_index.db.gz"
     assert cfg.log_dir == tmp_path / "logs"
-    assert cfg.csv_dir == tmp_path
+    assert cfg.csv_dir == tmp_path / "reports"
 
 
 def test_exported_index_matches_ndc_in_any_format(tmp_path):

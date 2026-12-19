@@ -248,7 +248,7 @@ async def product_page(request: Request, setid: str, ndc: str = "") -> HTMLRespo
         )
     except DailyMedAPIError:
         logger.warning("DailyMed product fetch failed for setid %s — trying local index", setid)
-        db_path = container.settings.project_root / "excipients.db"
+        db_path = container.settings.excipients_db_path
         local = await asyncio.to_thread(excipient_db.get_product_by_setid, db_path, setid)
         if local is not None:
             return templates.TemplateResponse(
@@ -385,7 +385,7 @@ async def sugar_alcohol_risk_page(
     """Render the sugar alcohol excipient list page from the local SQLite index."""
 
     container = get_container(request)
-    db_path = container.settings.project_root / "excipients.db"
+    db_path = container.settings.excipients_db_path
 
     stats, (groups, total), (sa_counts, multiple_count) = await asyncio.gather(
         asyncio.to_thread(excipient_db.get_stats, db_path),

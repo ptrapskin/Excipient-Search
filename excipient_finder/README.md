@@ -40,11 +40,14 @@ excipient_finder/
 Output files (written to `--output-root`, default `C:\Users\traps\OneDrive\Apps\Excipient Finder`):
 
 ```
-excipients.db                        # SQLite database
-final_products_of_concern.csv        # HIGH-tier products
-moderate_products_of_concern.csv     # MODERATE-tier products
-review_products.csv                  # REVIEW-tier products
-excluded_products_debug.csv          # EXCLUDED products (only with --write-excluded-debug)
+data/
+    excipients.db                    # SQLite database
+    product_index.db.gz              # Full product index (compressed, committed)
+reports/
+    final_products_of_concern.csv    # HIGH-tier products
+    moderate_products_of_concern.csv # MODERATE-tier products
+    review_products.csv              # REVIEW-tier products
+    excluded_products_debug.csv      # EXCLUDED products (only with --write-excluded-debug)
 logs/
     run_YYYYMMDD_HHMMSS.log          # Per-run log file
 ```
@@ -102,7 +105,7 @@ python -m excipient_finder.main --fetch all --resume
 
 Each ZIP is downloaded to a temporary directory, processed, and deleted immediately
 after a successful `processing_log` entry is written. Only the SQLite database and
-CSV exports are retained (in `--output-root`, which defaults to OneDrive).
+CSV exports are retained (in `--output-root/reports/`; `--output-root` defaults to OneDrive).
 
 If a ZIP fails processing it is moved to `--output-root` for inspection rather than
 silently deleted.
@@ -173,11 +176,11 @@ python -m excipient_finder.main --fetch rx --keep-zips
 
 | Output | Location | Description |
 |--------|----------|-------------|
-| `excipients.db` | `--output-root` | SQLite database with three tables |
-| `final_products_of_concern.csv` | `--output-root` | HIGH-tier products |
-| `moderate_products_of_concern.csv` | `--output-root` | MODERATE-tier products |
-| `review_products.csv` | `--output-root` | REVIEW-tier products needing manual review |
-| `excluded_products_debug.csv` | `--output-root` | Excluded products (requires `--write-excluded-debug`) |
+| `excipients.db` | `--output-root/data/` | SQLite database with three tables |
+| `final_products_of_concern.csv` | `--output-root/reports/` | HIGH-tier products |
+| `moderate_products_of_concern.csv` | `--output-root/reports/` | MODERATE-tier products |
+| `review_products.csv` | `--output-root/reports/` | REVIEW-tier products needing manual review |
+| `excluded_products_debug.csv` | `--output-root/reports/` | Excluded products (requires `--write-excluded-debug`) |
 | `logs/run_*.log` | `--output-root/logs/` | Timestamped log file per run |
 
 ### Database tables

@@ -27,13 +27,18 @@ class Config:
 
     def __post_init__(self) -> None:
         if self.db_path is None:
-            self.db_path = self.output_root / "excipients.db"
+            self.db_path = self.data_dir / "excipients.db"
         if self.index_db_path is None:
-            self.index_db_path = self.output_root / "product_index.db"
+            self.index_db_path = self.data_dir / "product_index.db"
         if self.log_dir is None:
             self.log_dir = self.output_root / "logs"
         if self.csv_dir is None:
-            self.csv_dir = self.output_root
+            self.csv_dir = self.output_root / "reports"
+
+    @property
+    def data_dir(self) -> Path:
+        """Directory for the SQLite databases the web app reads."""
+        return self.output_root / "data"
 
     @property
     def index_gz_path(self) -> Path:

@@ -43,16 +43,28 @@ class Settings(BaseSettings):
         return Path(__file__).resolve().parent.parent
 
     @property
-    def resolved_product_index_path(self) -> Path:
-        """Return the product index path, defaulting to the repository root."""
+    def data_dir(self) -> Path:
+        """Return the directory holding the app's SQLite databases."""
 
-        return self.product_index_path or self.project_root / "product_index.db"
+        return self.project_root / "data"
+
+    @property
+    def excipients_db_path(self) -> Path:
+        """Return the offline excipients database built by excipient_finder."""
+
+        return self.data_dir / "excipients.db"
+
+    @property
+    def resolved_product_index_path(self) -> Path:
+        """Return the product index path, defaulting to the data directory."""
+
+        return self.product_index_path or self.data_dir / "product_index.db"
 
     @property
     def sqlite_path(self) -> Path:
         """Return the default SQLite file path."""
 
-        return self.project_root / "excipient_search.db"
+        return self.data_dir / "excipient_search.db"
 
     @property
     def resolved_database_url(self) -> str:
